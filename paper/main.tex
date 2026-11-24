@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+
+\title{The determinant of the orbit matrix of a collineation of prime order}
+\author{Yudai Kobayashi}
+\date{November 2026\\[4pt]\small Not peer reviewed.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a projective plane of order $n$ have a collineation of odd prime order $p\nmid n$ with $r$ point orbits of length $p$. We show that the determinant of the orbit matrix over $\ZZ[\zeta_p]$ lies, up to a root of unity, in the fixed field of the group $G_0=\bigcap_{q\mid n}\langle q\bmod p\rangle$ when $|G_0|$ is odd. When $G_0$ has index $2$ this gives the condition that $x^2+py^2=4n^r$ be solvable. For orders $n\le1000$ that are not prime powers and collineations of prime order $p>n+1$, this excludes $23$ pairs $(n,p)$ not excluded by the norm-parity argument, $15$ of them with more than one orbit.
+\end{abstract}
+
+\section{Setting}
+
+Let $\Pi$ be a projective plane of order $n$ with incidence matrix $N$, and $\sigma$ a collineation of odd prime order $p\nmid n$. Let $x_1,\dots,x_r$ and $y_1,\dots,y_r$ be representatives of the point and line orbits of length $p$ (there are equally many). Put $\zeta=e^{2\pi i/p}$ and
+\[
+A_{ab}=\sum_{k\in\ZZ/p}\zeta^k\,N[x_a,\sigma^ky_b]\qquad(1\le a,b\le r).
+\]
+
+\begin{lemma}\label{l:gram}
+$A^*A=nI$.
+\end{lemma}
+\begin{proof}
+$(A^*A)_{bb'}=\sum_j\zeta^j c_j$, where $c_j$ is the number of points in orbits of length $p$ on both $y_b$ and $\sigma^jy_{b'}$. Two distinct lines meet in one point, and a line has $n+1$ points, so the number of all common points is $1+n\,[\,y_b=\sigma^jy_{b'}\,]$. The number of common fixed points does not depend on $j$, since $\sigma$ fixes them. As $\sum_j\zeta^j=0$, we get $(A^*A)_{bb'}=n\,[b=b']$.
+\end{proof}
+
+Hence $d=\det A\in\ZZ[\zeta]$ satisfies
+\begin{equation}\label{e:norm}
+d\,\overline d=n^r.
+\end{equation}
+Write $\gamma_s\colon\zeta\mapsto\zeta^s$ for $s\in(\ZZ/p)^*$, and put $G_0=\bigcap_{q\mid n}\langle q\bmod p\rangle$ ($q$ prime).
+
+\section{The determinant}
+
+\begin{theorem}\label{t:main}
+If $|G_0|$ is odd, then $\zeta^jd$ lies in the fixed field of $\{\gamma_s:s\in G_0\}$ for some $j$.
+\end{theorem}
+\begin{proof}
+We may assume $G_0\ne1$; let $s$ generate $G_0$. By \eqref{e:norm}, every prime ideal $\mathfrak p$ with $v_{\mathfrak p}(d)>0$ lies above a prime $q\mid n$. The decomposition group of $\mathfrak p$ is $\langle\gamma_q\rangle$, which contains $\gamma_s$, so $\gamma_s\mathfrak p=\mathfrak p$. Hence $\gamma_s(d)$ and $d$ generate the same ideal, and $u=\gamma_s(d)/d$ is a unit. For every embedding $\tau$, $|\tau\gamma_s(d)|^2=|\tau(d)|^2=n^r$ by \eqref{e:norm}, so $|\tau(u)|=1$. By Kronecker's theorem $u$ is a root of unity, $u=\pm\zeta^k$. Since $s\not\equiv1$, choose $j$ with $j(s-1)+k\equiv0\pmod p$; then $\gamma_s(\zeta^jd)=\varepsilon\,\zeta^jd$ with $\varepsilon=\pm1$. Applying $\gamma_s$ $|G_0|$ times gives $\varepsilon^{|G_0|}=1$, so $\varepsilon=1$.
+\end{proof}
+
+\begin{corollary}\label{c:quad}
+If $G_0$ has index $2$ in $(\ZZ/p)^*$ and odd order (so $p\equiv3\pmod4$), then $x^2+py^2=4n^r$ has a solution in integers.
+\end{corollary}
+\begin{proof}
+The fixed field is $\QQ(\sqrt{-p})$, whose ring of integers consists of the $(x+y\sqrt{-p})/2$ with $x\equiv y\pmod2$. Apply \eqref{e:norm} to $\zeta^jd$.
+\end{proof}
+If $r$ is even, $(2n^{r/2},0)$ is a solution; only odd $r$ gives information. For $r=1$ the argument is the classical one for planar difference sets.
+
+\section{Collineations of large prime order}
+
+\begin{lemma}\label{l:fpf}
+If $p>n+1$, then $\sigma$ fixes no point and no line, and $pr=n^2+n+1$; in particular $r$ is odd.
+\end{lemma}
+\begin{proof}
+If $P$ is fixed, the $n+1<p$ lines through $P$ are fixed, and so are their $n+1<p$ points; these cover $\Pi$. Dually for lines.
+\end{proof}
+
+\paragraph{Results for $n\le1000$.} Consider the pairs $(n,p)$ with $n\le1000$ not a prime power and not excluded by the Bruck--Ryser theorem, and $p>n+1$ a prime divisor of $n^2+n+1$. There are $462$ such pairs. The norm-parity argument~\cite{K18} (if $-1\in\langle q\bmod p\rangle$ for a prime $q\mid n$, then $r\,v_q(n)$ is even) excludes $288$. Corollary~\ref{c:quad} applies to $51$ further pairs and excludes $23$:
+\begin{center}\small\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr}\toprule
+$n$&$p$&$r$&$n$&$p$&$r$&$n$&$p$&$r$\\\midrule
+91&2791&3&427&60919&3&775&200467&3\\
+112&4219&3&452&29251&7&832&231019&3\\
+175&10267&3&496&82171&3&891&113539&7\\
+207&6151&7&549&23227&13&956&130699&7\\
+388&50311&3&559&104347&3&964&310087&3\\\bottomrule
+\end{tabular}\end{center}
+and $8$ pairs with $r=1$ ($n=50,194,245,290,314,533,626,818$), which are cyclic planes. Solvability is decided exactly with the class group of $\QQ(\sqrt{-p})$ (\texttt{code/classcrit.py}); for the $19$ excluded pairs with $r\le3$ it is confirmed by direct search over $y$ (\texttt{code/verify\_search.py}).
+
+For example, $n=28$, $p=271$, $r=3$ is not excluded: $2^2+271\cdot18^2=4\cdot28^3$.
+
+\section{Checks and limits}
+
+\emph{Checks.} For the Singer subgroups of prime order of $\mathrm{PG}(2,q)$, $q\le32$ ($24$ pairs $(q,p)$), \texttt{code/dettest.py} computes $d$ modulo a prime $\ell\equiv1\pmod p$ and confirms \eqref{e:norm} and the conclusion of Theorem~\ref{t:main} in all cases.
+
+\emph{Fixed points.} Theorem~\ref{t:main} does not need $p>n+1$. For $n\le100$ we applied Corollary~\ref{c:quad} to every collineation of odd prime order $p\nmid n$ and every fixed configuration allowed by the usual congruences with $r$ odd; apart from cyclic planes it excluded nothing.
+
+\emph{Literature.} We found the case $r>1$ in no source we could access, but we have not read Lander's book~\cite{Lander}, where orbit matrices over group rings are treated, and we make no claim that the result is new.
+
+\begin{thebibliography}{9}
+\bibitem{K18} Y.~Kobayashi, A projective plane of order 18 admits no collineation of order 17, preprint (2026), \url{https://github.com/yudaikobayashi/finite-projective-plane-order-18}.
+\bibitem{Lander} E.~S.~Lander, \emph{Symmetric Designs: An Algebraic Approach}, Cambridge University Press, 1983.
+\end{thebibliography}
+
+\end{document}
